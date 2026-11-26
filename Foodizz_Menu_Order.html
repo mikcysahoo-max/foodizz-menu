@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foodizz Menu &amp; Order on WhatsApp</title>
+<style>
+:root{--bg:#fff7e6;--card:#ffffff;--ink:#2a160d;--mute:#7a5a48;--line:#f0dcc0;--yel:#ffd21f;--red:#e11d2e;--wa:#1faa52;--head:#1b0e08;--headink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150a05;--card:#25140c;--ink:#fff3dd;--mute:#c9a98c;--line:#3b2418;--head:#0d0503}}
+:root[data-theme="dark"]{--bg:#150a05;--card:#25140c;--ink:#fff3dd;--mute:#c9a98c;--line:#3b2418;--head:#0d0503}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Oriya","Noto Sans",sans-serif;padding:env(safe-area-inset-top,0px) 0 calc(110px + env(safe-area-inset-bottom,0px))}
+header{background:var(--head);color:var(--headink);text-align:center;padding:26px 16px 22px;border-bottom:4px solid var(--yel);animation:dn .7s both}
+@keyframes dn{from{opacity:0;transform:translateY(-14px)}}
+.logo{font:900 italic 3rem/1 Georgia,"Times New Roman",serif;color:var(--yel);letter-spacing:-1px;text-shadow:0 3px 0 var(--red)}
+.logo small{display:block;font:italic 600 .95rem system-ui;color:#fff;letter-spacing:.14em;text-shadow:none;margin-top:8px}
+.tag{display:inline-block;margin-top:14px;background:var(--yel);color:#2a160d;font-weight:800;padding:7px 16px;border-radius:6px;transform:rotate(-1.5deg)}
+.sub{margin-top:10px;font-size:.9rem;color:#f3d9b8}
+main{max-width:640px;margin:0 auto;padding:18px 14px}
+h2{font-size:1.15rem;margin:6px 0 12px}
+.it{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.em{font-size:2rem;width:46px;text-align:center}
+.nm{flex:1}.nm b{display:block;font-size:1.02rem}
+.pr{color:var(--red);font-weight:800}
+.dt{display:inline-block;width:13px;height:13px;border:2px solid #1faa52;border-radius:3px;position:relative;margin-right:6px;vertical-align:-1px}
+.dt::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#1faa52}
+.dt.nv{border-color:#c4161c}.dt.nv::after{background:#c4161c}
+.add,.q button{border:0;cursor:pointer;font-weight:800;border-radius:10px}
+.add{background:var(--yel);color:#2a160d;padding:9px 18px;transition:transform .15s}
+.add:active{transform:scale(.92)}
+.q{display:none;align-items:center;gap:10px;background:var(--yel);border-radius:10px;padding:3px}
+.q button{background:#2a160d;color:var(--yel);width:32px;height:32px;font-size:1.2rem}
+.q span{min-width:20px;text-align:center;font-weight:800;color:#2a160d}
+.it.on .add{display:none}.it.on .q{display:flex}
+.it.pop{animation:pop .3s}@keyframes pop{50%{transform:scale(1.025)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px}
+label{display:block;font-size:.85rem;color:var(--mute);margin:12px 0 4px}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.ty{display:flex;gap:8px;flex-wrap:wrap}.ty label{margin:0;flex:1;min-width:92px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);cursor:pointer}
+.ty input{display:none}.ty input:checked+span{font-weight:800}
+.ty label:has(input:checked){background:var(--yel);color:#2a160d;border-color:var(--yel)}
+#ad{display:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--head);color:#fff;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;box-shadow:0 -8px 24px rgba(0,0,0,.3);z-index:5}
+.bar .tot{flex:1;font-size:.85rem;color:#f3d9b8}.bar .tot b{display:block;font-size:1.3rem;color:var(--yel)}
+#go{background:var(--wa);color:#fff;border:0;border-radius:12px;padding:14px 20px;font:800 1rem system-ui;cursor:pointer;display:flex;gap:8px;align-items:center}
+#go:disabled{opacity:.45}
+#go svg{width:22px;height:22px;fill:#fff}
+.msg{color:var(--red);font-size:.88rem;min-height:1.2em;margin-top:8px}
+.ft{text-align:center;color:var(--mute);font-size:.85rem;margin-top:22px}
+.ft a{color:var(--red);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Foodizz<small>Eat · Smile · Repeat</small></div>
+  <div class="tag">ସୁସ୍ୱାଦୁ ଖାଦ୍ୟ, ଖୁସିର ମଜା!</div>
+  <div class="sub">Katak’s Favourite Food Spot · କଟକ</div>
+</header>
+<main>
+  <h2>Pick your items</h2>
+  <div id="list"></div>
+  <form id="f" onsubmit="return false">
+    <h2>Your details</h2>
+    <label for="nm">Your name</label><input id="nm" autocomplete="name" placeholder="Name">
+    <label>How do you want it?</label>
+    <div class="ty">
+      <label><input type="radio" name="ty" value="Pick-up" checked><span>Pick-up</span></label>
+      <label><input type="radio" name="ty" value="Dine-in"><span>Dine-in</span></label>
+      <label><input type="radio" name="ty" value="Delivery"><span>Delivery</span></label>
+    </div>
+    <div id="ad"><label for="adr">Delivery address</label><textarea id="adr" rows="2" placeholder="House no., area, landmark"></textarea></div>
+    <label for="nt">Note (optional)</label><input id="nt" placeholder="Less spicy, extra sauce...">
+    <div class="msg" id="msg" role="alert"></div>
+  </form>
+  <p class="ft">Your order opens in WhatsApp. Foodizz will confirm it with you there.<br>Questions? <a href="tel:+917849093224">Call 78490 93224</a></p>
+</main>
+<div class="bar">
+  <div class="tot"><span id="cnt">0 items</span><b id="sum">₹0</b></div>
+  <button id="go" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.3.1.8-.1 1.2z"/></svg>Order on WhatsApp</button>
+</div>
+<script>
+/* EDIT HERE: item name, price in rupees, veg (true/false), emoji */
+const PHONE="917849093224";
+const MENU=[
+ {n:"Sandwich (Veg)",p:50,v:1,e:"🥪"},
+ {n:"Burger (Veg)",p:60,v:1,e:"🍔"},
+ {n:"French Fries",p:50,v:1,e:"🍟"},
+ {n:"Veg Momos (6 pcs)",p:60,v:1,e:"🥟"},
+ {n:"Chicken Momos (6 pcs)",p:80,v:0,e:"🥟"},
+ {n:"Veg Chow Mein",p:70,v:1,e:"🍜"},
+ {n:"Egg Roll",p:60,v:0,e:"🌯"},
+ {n:"Chicken Roll",p:90,v:0,e:"🌯"},
+ {n:"Tea",p:15,v:1,e:"☕"},
+ {n:"Cold Coffee",p:50,v:1,e:"🧋"}
+];
+const $=s=>document.querySelector(s),qty=MENU.map(()=>0),L=$("#list");
+MENU.forEach((m,i)=>{
+  const d=document.createElement("div");d.className="it";d.style.animationDelay=(i*.05)+"s";
+  d.innerHTML='<div class="em">'+m.e+'</div><div class="nm"><b><i class="dt'+(m.v?'':' nv')+'"></i>'+m.n+'</b><span class="pr">₹'+m.p+'</span></div><button class="add">Add</button><div class="q"><button aria-label="Remove one">−</button><span>0</span><button aria-label="Add one">+</button></div>';
+  const [mi,pl]=d.querySelectorAll(".q button"),add=d.querySelector(".add"),sp=d.querySelector(".q span");
+  const set=n=>{qty[i]=Math.max(0,n);sp.textContent=qty[i];d.classList.toggle("on",qty[i]>0);d.classList.remove("pop");void d.offsetWidth;d.classList.add("pop");upd()};
+  add.onclick=()=>set(1);pl.onclick=()=>set(qty[i]+1);mi.onclick=()=>set(qty[i]-1);L.append(d);
+});
+function totals(){let c=0,s=0;MENU.forEach((m,i)=>{c+=qty[i];s+=qty[i]*m.p});return{c,s}}
+function upd(){const t=totals();$("#cnt").textContent=t.c+(t.c===1?" item":" items");$("#sum").textContent="₹"+t.s;$("#go").disabled=!t.c}
+document.querySelectorAll("input[name=ty]").forEach(r=>r.onchange=()=>{$("#ad").style.display=document.querySelector("input[name=ty]:checked").value==="Delivery"?"block":"none"});
+$("#go").onclick=()=>{
+  const name=$("#nm").value.trim(),ty=document.querySelector("input[name=ty]:checked").value,adr=$("#adr").value.trim(),nt=$("#nt").value.trim(),msg=$("#msg");
+  if(!name){msg.textContent="Please enter your name.";$("#nm").focus();return}
+  if(ty==="Delivery"&&!adr){msg.textContent="Please enter your delivery address.";$("#adr").focus();return}
+  msg.textContent="";const t=totals();
+  let x="*New Order - Foodizz*\n\nName: "+name+"\nType: "+ty+(ty==="Delivery"?"\nAddress: "+adr:"")+"\n\n";
+  MENU.forEach((m,i)=>{if(qty[i])x+=qty[i]+" x "+m.n+" = Rs "+qty[i]*m.p+"\n"});
+  x+="\n*Total: Rs "+t.s+"*"+(nt?"\nNote: "+nt:"");
+  const a=document.createElement("a");a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(x);a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove();
+};
+</script>
+</body>
+</html>
